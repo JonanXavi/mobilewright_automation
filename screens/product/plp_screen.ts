@@ -22,6 +22,7 @@ export class ProductListScreen {
             card,
             title: card.getByLabel('test-Item title'),
             price: card.getByLabel('test-Price'),
+            addToCartButton: card.getByRole('text', { name: 'ADD TO CART' }),
         };
     }
 
@@ -34,6 +35,12 @@ export class ProductListScreen {
     async tapOnProduct(name: string) {
         const { title } = await this.scrollToProduct(name);
         await title.tap();
+    }
+
+    async addProductToCart(name: string) {
+        const { addToCartButton } = await this.scrollToProduct(name);
+        await addToCartButton.scrollIntoViewIfNeeded();
+        await addToCartButton.tap();
     }
 
     async tapMenuButton() {
