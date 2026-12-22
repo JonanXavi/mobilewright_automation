@@ -25,6 +25,12 @@ export class ProductListScreen {
         };
     }
 
+    async scrollToProduct(name: string) {
+        const product = this.productByName(name);
+        await product.card.scrollIntoViewIfNeeded();
+        return product;
+    }
+
     async tapMenuButton() {
         await this.menuButton.tap();
     }
