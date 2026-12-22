@@ -4,12 +4,14 @@ export class ProductListScreen {
     readonly screen: Screen;
     readonly menuButton: Locator;
     readonly productsHeader: Locator;
+    readonly cartCount: Locator;
     readonly productCards: Locator;
 
     constructor(screen: Screen) {
         this.screen = screen;
         this.menuButton = screen.getByLabel('test-Menu');
         this.productsHeader = screen.getByRole('text', { name: 'PRODUCTS' });
+        this.cartCount = screen.getByLabel('test-Cart').getByText(/^\d+$/);
         this.productCards = screen.getByLabel('test-Item');
     }
 
