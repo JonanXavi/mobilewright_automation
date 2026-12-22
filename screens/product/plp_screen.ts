@@ -4,11 +4,25 @@ export class ProductListScreen {
     readonly screen: Screen;
     readonly menuButton: Locator;
     readonly productsHeader: Locator;
+    readonly productCards: Locator;
 
     constructor(screen: Screen) {
         this.screen = screen;
-        this.productsHeader = screen.getByRole('text', { name: 'PRODUCTS' });
         this.menuButton = screen.getByLabel('test-Menu');
+        this.productsHeader = screen.getByRole('text', { name: 'PRODUCTS' });
+        this.productCards = screen.getByLabel('test-Item');
+    }
+
+    productByName(name: string) {
+        const title = this.screen.getByLabel('test-Item title')
+            .and(this.screen.getByText(name, { exact: true }));
+        const card = this.productCards.filter({ has: title });
+
+        return {
+            card,
+            title: card.getByLabel('test-Item title'),
+            price: card.getByLabel('test-Price'),
+        };
     }
 
     async tapMenuButton() {
