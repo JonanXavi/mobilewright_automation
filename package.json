@@ -4,7 +4,8 @@
     "description": "Mobile automation project with mobilewright",
     "main": "index.ts",
     "scripts": {
-        "test": "mobilewright test"
+        "test:android": "npx mobilewright test --project=android",
+        "report:open": "npx mobilewright show-report"
     },
     "keywords": [
         "mobilewright",
