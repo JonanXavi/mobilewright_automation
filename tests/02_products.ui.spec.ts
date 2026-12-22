@@ -6,15 +6,20 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
         await authScreen.login();
     });
 
-    test.only('Confirm that all products are properly displayed on the Product Listing Page (PLP)', async ({ screen, productListScreen }) => {
-        /*for (const product of products) {
-            await test.step(`Verify the listing name for ${product.name}`, async () => {
-            });
-        }*/
-    });
+    test('Confirm that all products are properly displayed on the Product Listing Page (PLP)', async ({ productListScreen }) => {
+        for (const product of products) {
+            const { title, price } = await productListScreen.scrollToProduct(product.name);
 
-    /*test('', async ({ authPage }) => {
-        await test.step('', async () => {
-        });
-    });*/
+            await test.step(`Verify the listing name for ${product.name}`, async () => {
+                await expect(title).toBeVisible();
+                await expect(title).toHaveText(product.name);
+            });
+
+            await test.step(`Verify the listing price for ${product.name}`, async () => {
+                await price.scrollIntoViewIfNeeded();
+                await expect(price).toBeVisible();
+                await expect(price).toHaveText(`$${product.price}`);
+            });
+        }
+    });
 });
