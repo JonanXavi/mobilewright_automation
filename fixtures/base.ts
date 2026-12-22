@@ -1,11 +1,13 @@
 import { test as base } from '@mobilewright/test'
 import { AuthScreen } from '../screens/auth/auth_screen';
 import { ProductListScreen } from '../screens/product/plp_screen'
+import { ProductDetailScreen } from '../screens/product/pdp_screen'
 import { SettingsScreen } from '../screens/menu/settings_screen'
 
 type BaseFixtures = {
     authScreen: AuthScreen;
     productListScreen: ProductListScreen;
+    productDetailScreen: ProductDetailScreen;
     settingsScreen: SettingsScreen;
 };
 
@@ -20,6 +22,10 @@ export const test = base.extend<BaseFixtures>({
 
     productListScreen: async ({ screen }, use) => {
         await use(new ProductListScreen(screen));
+    },
+
+    productDetailScreen: async ({ screen }, use) => {
+        await use(new ProductDetailScreen(screen));
     },
 
     settingsScreen: async ({ screen }, use) => {

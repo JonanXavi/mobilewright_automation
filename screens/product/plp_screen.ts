@@ -31,7 +31,7 @@ export class ProductListScreen {
         return product;
     }
 
-    async openProduct(name: string) {
+    async tapOnProduct(name: string) {
         const { title } = await this.scrollToProduct(name);
         await title.tap();
     }
