@@ -38,8 +38,22 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         });
     });
 
-    test.only('Confirm that dragging products to the cart correctly updates the cart count', async ({}) => {
-        await test.step('', async () => {
+    test('Confirm that dragging products to the cart correctly updates the cart count', async ({ productListScreen, cartScreen }) => {
+        await test.step('Select and drag multiple products into the shopping cart using drag and drop', async () => {
+            for (const product of products) {
+                await productListScreen.dragProductToCart(product.name);
+            }
+        });
+
+        await test.step('Click the cart icon to open the shopping cart', async () => {
+            await productListScreen.tapCartButton();
+        });
+
+        await test.step('Verify that the cart contains the requested product names', async () => {
+            const actualProducts = await cartScreen.readProducts();
+            const expectedProducts = products.map(({ name, price }) => ({ name, price: `$${price}` }));
+            const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+            expect(actualProducts.sort(byName)).toEqual(expectedProducts.sort(byName));
         });
     });
 });
