@@ -1,8 +1,8 @@
 import { type Locator, type Screen } from '@mobilewright/core';
 
 export class ProductDetailScreen {
-    private readonly screen: Screen;
-    private readonly productScrollView: Locator;
+    readonly screen: Screen;
+    readonly productScrollView: Locator;
     readonly backToProductsButton: Locator;
     readonly productName: Locator;
     readonly productDetail: Locator;
