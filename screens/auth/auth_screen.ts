@@ -1,5 +1,4 @@
 import { type Locator, type Screen } from '@mobilewright/core';
-import { hideKeyboard } from '../../utils/keyboard';
 
 export class AuthScreen {
     readonly screen: Screen;
@@ -32,7 +31,6 @@ export class AuthScreen {
 
     async tapLoginButton() {
         await this.loginButton.tap();
-        await hideKeyboard(this.screen);
     }
 
     async login() {

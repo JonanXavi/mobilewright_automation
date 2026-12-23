@@ -4,6 +4,7 @@ import { CartScreen } from '../screens/cart/cart_screen'
 import { ProductListScreen } from '../screens/product/plp_screen'
 import { ProductDetailScreen } from '../screens/product/pdp_screen'
 import { SettingsScreen } from '../screens/menu/settings_screen'
+import { CheckoutScreen } from '../screens/checkout/checkout_screen'
 
 type BaseFixtures = {
     authScreen: AuthScreen;
@@ -11,6 +12,7 @@ type BaseFixtures = {
     productListScreen: ProductListScreen;
     productDetailScreen: ProductDetailScreen;
     settingsScreen: SettingsScreen;
+    checkoutScreen: CheckoutScreen;
 };
 
 export const test = base.extend<BaseFixtures>({
@@ -36,6 +38,10 @@ export const test = base.extend<BaseFixtures>({
 
     settingsScreen: async ({ screen }, use) => {
         await use(new SettingsScreen(screen));
+    },
+
+    checkoutScreen: async ({ screen }, use) => {
+        await use(new CheckoutScreen(screen));
     }
 });
 
