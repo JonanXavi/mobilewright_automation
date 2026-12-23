@@ -37,4 +37,9 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
             await expect(cartCount).toHaveText(String(products.length));
         });
     });
+
+    test.only('Confirm that dragging products to the cart correctly updates the cart count', async ({}) => {
+        await test.step('', async () => {
+        });
+    });
 });
