@@ -1,6 +1,8 @@
 import { type Locator, type Screen } from '@mobilewright/core';
 
 export class ProductDetailScreen {
+    private readonly screen: Screen;
+    private readonly productScrollView: Locator;
     readonly backToProductsButton: Locator;
     readonly productName: Locator;
     readonly productDetail: Locator;
@@ -8,6 +10,8 @@ export class ProductDetailScreen {
     readonly addToCartButton: Locator;
 
     constructor(screen: Screen) {
+        this.screen = screen;
+        this.productScrollView = screen.getByRole('list', { name: 'test-Inventory item page' });
         const details = screen.getByLabel('test-Inventory item page');
         const productText = details.getByLabel('test-Description').getByRole('text');
 
@@ -19,7 +23,12 @@ export class ProductDetailScreen {
     }
 
     async addProductToCart() {
-        await this.addToCartButton.scrollIntoViewIfNeeded();
+        const { x, y, width, height } = await this.productScrollView.boundingBox();
+        await this.screen.swipe('up', {
+            startX: x + width / 2,
+            startY: y + height * 0.75,
+            distance: height / 2,
+        });
         await this.addToCartButton.tap();
     }
 

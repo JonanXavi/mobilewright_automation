@@ -21,8 +21,20 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         });
     });
 
-    test('Confirm that products can be added to the cart from the Product Detail Page (PDP)', async ({ }) => {
-        await test.step('', async () => {
+    test('Confirm that products can be added to the cart from the Product Detail Page (PDP)', async ({ productListScreen, productDetailScreen }) => {
+        const { cartCount } = productListScreen;
+
+        await test.step('For each desired product, navigate to its Product Detail Page (PDP), add it to the cart, and return to the Product Listing Page (PLP)', async () => {
+            for (const product of products) {
+                await productListScreen.tapOnProduct(product.name);
+                await productDetailScreen.addProductToCart();
+                await productDetailScreen.tapBackToProductsButton();
+            }
+        });
+
+        await test.step('Verify that the cart icon reflects the correct number of items added', async () => {
+            await expect(cartCount).toBeVisible();
+            await expect(cartCount).toHaveText(String(products.length));
         });
     });
 });
