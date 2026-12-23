@@ -4,11 +4,26 @@ export class CartScreen {
     readonly screen: Screen;
     readonly cartContent: Locator;
     readonly productRows: Locator;
+    readonly deleteButton: Locator;
 
     constructor(screen: Screen) {
         this.screen = screen;
         this.cartContent = screen.getByLabel('test-Cart Content');
         this.productRows = this.cartContent.getByLabel('test-Item');
+        this.deleteButton = this.cartContent.getByLabel('test-Delete');
+    }
+
+    async swipeProduct() {
+        const { x, y, width, height } = await this.productRows.first().boundingBox();
+        await this.screen.swipe('left', {
+            startX: x + width * 0.75,
+            startY: y + height / 2,
+            distance: width / 2,
+        });
+    }
+
+    async tapDeleteButton() {
+        await this.deleteButton.tap();
     }
 
     async readProducts() {

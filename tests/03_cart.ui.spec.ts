@@ -56,4 +56,9 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
             expect(actualProducts.sort(byName)).toEqual(expectedProducts.sort(byName));
         });
     });
+
+    test('Confirm that products can be removed from the cart using the swipe gesture', async ({}) => {
+        await test.step('', async () => {
+        });
+    });
 });
