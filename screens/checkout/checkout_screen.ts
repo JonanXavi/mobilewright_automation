@@ -6,12 +6,17 @@ export class CheckoutScreen {
     readonly lastNameInput: Locator;
     readonly zipCodeInput: Locator;
     readonly continueButton: Locator;
+    readonly finishButton: Locator;
+    readonly confirmationMessage: Locator;
 
     constructor(private readonly screen: Screen) {
         this.firstNameInput = screen.getByRole('textfield', { name: 'test-First Name' });
         this.lastNameInput = screen.getByRole('textfield', { name: 'test-Last Name' });
         this.zipCodeInput = screen.getByRole('textfield', { name: 'test-Zip/Postal Code' });
         this.continueButton = screen.getByRole('text', { name: 'CONTINUE' });
+        this.finishButton = screen.getByRole('text', { name: 'FINISH' });
+        this.confirmationMessage = screen.getByLabel('test-CHECKOUT: COMPLETE!')
+            .getByText('THANK YOU FOR YOU ORDER');
     }
 
     async typeFirstName(firstName: string) {
@@ -30,5 +35,10 @@ export class CheckoutScreen {
         await hideKeyboard(this.screen);
         await this.continueButton.scrollIntoViewIfNeeded();
         await this.continueButton.tap();
+    }
+
+    async tapFinishButton() {
+        await this.finishButton.scrollIntoViewIfNeeded();
+        await this.finishButton.tap();
     }
 }
