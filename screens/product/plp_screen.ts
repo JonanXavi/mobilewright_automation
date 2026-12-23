@@ -5,6 +5,7 @@ export class ProductListScreen {
     readonly menuButton: Locator;
     readonly productsHeader: Locator;
     readonly dropZone: Locator;
+    readonly cartButton: Locator;
     readonly cartCount: Locator;
     readonly productCards: Locator;
 
@@ -13,7 +14,8 @@ export class ProductListScreen {
         this.menuButton = screen.getByLabel('test-Menu');
         this.productsHeader = screen.getByRole('text', { name: 'PRODUCTS' });
         this.dropZone = screen.getByLabel('test-Cart drop zone');
-        this.cartCount = screen.getByLabel('test-Cart').getByText(/^\d+$/);
+        this.cartButton = screen.getByLabel('test-Cart');
+        this.cartCount = this.cartButton.getByText(/^\d+$/);
         this.productCards = screen.getByLabel('test-Item');
     }
 
@@ -68,5 +70,9 @@ export class ProductListScreen {
 
     async tapMenuButton() {
         await this.menuButton.tap();
+    }
+
+    async tapCartButton() {
+        await this.cartButton.tap();
     }
 }
