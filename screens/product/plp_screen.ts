@@ -4,12 +4,18 @@ export class ProductListScreen {
     readonly screen: Screen;
     readonly menuButton: Locator;
     readonly productsHeader: Locator;
+    readonly dropZone: Locator;
+    readonly cartButton: Locator;
+    readonly cartCount: Locator;
     readonly productCards: Locator;
 
     constructor(screen: Screen) {
         this.screen = screen;
         this.menuButton = screen.getByLabel('test-Menu');
         this.productsHeader = screen.getByRole('text', { name: 'PRODUCTS' });
+        this.dropZone = screen.getByLabel('test-Cart drop zone');
+        this.cartButton = screen.getByLabel('test-Cart');
+        this.cartCount = this.cartButton.getByText(/^\d+$/);
         this.productCards = screen.getByLabel('test-Item');
     }
 
@@ -22,6 +28,7 @@ export class ProductListScreen {
             card,
             title: card.getByLabel('test-Item title'),
             price: card.getByLabel('test-Price'),
+            addToCartButton: card.getByRole('text', { name: 'ADD TO CART' }),
         };
     }
 
@@ -36,7 +43,36 @@ export class ProductListScreen {
         await title.tap();
     }
 
+    async addProductToCart(name: string) {
+        const { addToCartButton } = await this.scrollToProduct(name);
+        await addToCartButton.scrollIntoViewIfNeeded();
+        await addToCartButton.tap();
+    }
+
+    async dragProductToCart(name: string) {
+        const { card } = await this.scrollToProduct(name);
+        const dragHandle = card.getByLabel('test-Drag Handle');
+        await dragHandle.scrollIntoViewIfNeeded();
+
+        const handle = await dragHandle.boundingBox();
+        const target = await this.dropZone.boundingBox();
+        const start = { x: handle.x + handle.width / 2, y: handle.y + handle.height / 2 };
+        const end = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+
+        await this.screen.gesture({
+            pointers: [[
+                { ...start, time: 0 },
+                { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2, time: 300 },
+                { ...end, time: 600 },
+            ]],
+        });
+    }
+
     async tapMenuButton() {
         await this.menuButton.tap();
+    }
+
+    async tapCartButton() {
+        await this.cartButton.tap();
     }
 }

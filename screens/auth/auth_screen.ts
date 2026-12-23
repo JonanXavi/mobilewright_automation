@@ -35,7 +35,7 @@ export class AuthScreen {
         await hideKeyboard(this.screen);
     }
 
-    async login () {
+    async login() {
         await this.standardUserCredentials.tap();
         await this.tapLoginButton();
     }
