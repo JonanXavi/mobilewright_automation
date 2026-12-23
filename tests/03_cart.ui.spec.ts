@@ -57,8 +57,26 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         });
     });
 
-    test('Confirm that products can be removed from the cart using the swipe gesture', async ({}) => {
-        await test.step('', async () => {
+    test('Confirm that products can be removed from the cart using the swipe gesture', async ({ productListScreen, cartScreen }) => {
+        await test.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
+            for (const product of products) {
+                await productListScreen.addProductToCart(product.name);
+            }
+        });
+
+        await test.step('Click the cart icon to open the shopping cart', async () => {
+            await productListScreen.tapCartButton();
+        });
+
+        await test.step('For each product in the cart: swipe to reveal the delete icon and tap it to remove the product', async () => {
+            for (let removed = 0; removed < products.length; removed++) {
+                await cartScreen.swipeProduct();
+                await cartScreen.tapDeleteButton();
+            }
+        });
+
+        await test.step('Verify that the shopping cart is empty', async () => {
+            await expect(cartScreen.productRows).toHaveCount(0);
         });
     });
 });
