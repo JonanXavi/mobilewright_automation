@@ -6,7 +6,7 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         await authScreen.login();
     });
 
-    test.only('Confirm that products can be added to the cart from the Product Listing Page (PLP)', async ({ productListScreen }) => {
+    test('Confirm that products can be added to the cart from the Product Listing Page (PLP)', async ({ productListScreen }) => {
         const { cartCount } = productListScreen;
 
         await test.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
@@ -18,6 +18,11 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         await test.step('Verify that the cart icon reflects the correct number of items added', async () => {
             await expect(cartCount).toBeVisible();
             await expect(cartCount).toHaveText(String(products.length));
+        });
+    });
+
+    test('Confirm that products can be added to the cart from the Product Detail Page (PDP)', async ({ }) => {
+        await test.step('', async () => {
         });
     });
 });

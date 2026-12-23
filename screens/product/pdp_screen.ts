@@ -5,6 +5,7 @@ export class ProductDetailScreen {
     readonly productName: Locator;
     readonly productDetail: Locator;
     readonly productPrice: Locator;
+    readonly addToCartButton: Locator;
 
     constructor(screen: Screen) {
         const details = screen.getByLabel('test-Inventory item page');
@@ -14,6 +15,12 @@ export class ProductDetailScreen {
         this.productName = productText.nth(0);
         this.productDetail = productText.nth(1);
         this.productPrice = details.getByLabel('test-Price');
+        this.addToCartButton = details.getByRole('text', { name: 'ADD TO CART' });
+    }
+
+    async addProductToCart() {
+        await this.addToCartButton.scrollIntoViewIfNeeded();
+        await this.addToCartButton.tap();
     }
 
     async tapBackToProductsButton() {
