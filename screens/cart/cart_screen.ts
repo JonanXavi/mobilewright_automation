@@ -5,12 +5,14 @@ export class CartScreen {
     readonly cartContent: Locator;
     readonly productRows: Locator;
     readonly deleteButton: Locator;
+    readonly checkoutButton: Locator;
 
     constructor(screen: Screen) {
         this.screen = screen;
         this.cartContent = screen.getByLabel('test-Cart Content');
         this.productRows = this.cartContent.getByLabel('test-Item');
         this.deleteButton = this.cartContent.getByLabel('test-Delete');
+        this.checkoutButton = this.cartContent.getByRole('text', { name: 'CHECKOUT' });
     }
 
     async swipeProduct() {
@@ -24,6 +26,11 @@ export class CartScreen {
 
     async tapDeleteButton() {
         await this.deleteButton.tap();
+    }
+
+    async tapCheckoutButton() {
+        await this.checkoutButton.scrollIntoViewIfNeeded();
+        await this.checkoutButton.tap();
     }
 
     async readProducts() {

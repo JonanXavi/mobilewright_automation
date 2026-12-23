@@ -1,0 +1,44 @@
+import { test, expect } from '../fixtures/base';
+import { generateUserData } from '../utils/testdata';
+import products from '../data/products.json';
+
+test.describe('Verify that the checkout functionality on the app works correctly', { tag: '@ui' }, () => {
+    test.beforeEach(async ({ authScreen }) => {
+        await authScreen.login();
+    });
+
+    test('Ensure that a user can complete a purchase successfully through the app', async ({ productListScreen, cartScreen, checkoutScreen }) => {
+        await test.step('Add four products to the shopping cart', async () => {
+            for (const product of products.slice(0, 4)) {
+                await productListScreen.addProductToCart(product.name);
+            }
+        });
+
+        await test.step('Click the cart icon to open the shopping cart', async () => {
+            await productListScreen.tapCartButton();
+        });
+
+        await test.step('Click the "Checkout" button', async () => {
+            await cartScreen.tapCheckoutButton();
+        });
+
+        await test.step('Enter all required information in the "Checkout Information" form', async () => {
+            const { firstName, lastName, zip } = generateUserData();
+            await checkoutScreen.typeFirstName(firstName);
+            await checkoutScreen.typeLastName(lastName);
+            await checkoutScreen.typeZipCode(zip);
+        });
+
+        await test.step('Click the "Continue" button to proceed to the Checkout Overview', async () => {
+            await checkoutScreen.tapContinueButton();
+        });
+
+        await test.step('Click the "Finish" button to complete the purchase', async () => {
+            await checkoutScreen.tapFinishButton();
+        });
+
+        await test.step('Verify that the order is successfully created and a confirmation message is displayed', async () => {
+            await expect(checkoutScreen.confirmationMessage).toBeVisible();
+        });
+    });
+});
