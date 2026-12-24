@@ -8,6 +8,10 @@ node_modules/
 /blob-report/
 /mobilewright/.cache/
 
+# Allure
+/allure-report/
+/allure-results/
+
 # IDEs
 .idea/
 .vscode/
