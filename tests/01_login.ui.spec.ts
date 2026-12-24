@@ -103,7 +103,8 @@ test.describe('Validate the correct behavior of the login functionality on the a
             await authScreen.tapLoginButton();
         });
 
-        await test.step('Verify that the PRODUCTS header is displayed', async () => {
+        await test.step('Verify that the PRODUCTS header is visible and enabled', async () => {
+            await expect(productListScreen.productsHeader).toBeVisible();
             await expect(productListScreen.productsHeader).toBeEnabled();
         });
     });

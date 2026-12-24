@@ -28,9 +28,9 @@ export default defineConfig({
             name: 'android',
             use: {
                 platform: 'android',
+                deviceId: process.env.ANDROID_DEVICE_ID ?? 'Pixel_7a',
                 bundleId: 'com.swaglabsmobileapp',
-                installApps: 'apps/android-saucelabs.apk',
-                deviceName: 'Pixel_7a'
+                installApps: 'apps/android-saucelabs.apk'
             },
         },
     ],
