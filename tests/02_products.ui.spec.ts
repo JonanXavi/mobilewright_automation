@@ -1,12 +1,19 @@
 import { test, expect } from '../fixtures/base';
+import * as allure from 'allure-js-commons';
 import products from '../data/products.json';
 
 test.describe('Validate the correct behavior of the products on the app', { tag: '@ui' }, () => {
     test.beforeEach(async ({ authScreen }) => {
+        await allure.owner('Jonathan Fernández');
+        await allure.tags('Products');
+
         await authScreen.login();
     });
 
     test('Confirm that all products are properly displayed on the Product Listing Page (PLP)', async ({ productListScreen }) => {
+        await allure.severity('critical');
+        await allure.description('Verifies the names and prices of all products on the Product Listing Page.');
+
         for (const product of products) {
             const { title, price } = await productListScreen.scrollToProduct(product.name);
 
@@ -24,6 +31,9 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
     });
 
     test('Confirm that product details are correctly displayed on the Product Detail Page (PDP)', async ({ productListScreen, productDetailScreen }) => {
+        await allure.severity('critical');
+        await allure.description('Verifies the product name, description, and price on each Product Detail Page.');
+
         const { productName, productDetail, productPrice } = productDetailScreen;
 
         for (const product of products) {

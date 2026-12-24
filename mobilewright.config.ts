@@ -7,16 +7,28 @@ export default defineConfig({
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 2,
     workers: process.env.CI ? 1 : 1,
-    bundleId: 'com.swaglabsmobileapp',
     use: {
-        video: 'retain-on-failure'
+        video: 'retain-on-failure',
+        screenshot: 'only-on-failure'
     },
-    reporter: [['html', { open: 'never' }]],
+    reporter: [
+        ['list'],
+        ['allure-playwright', {
+            resultsDir: 'allure-results',
+            environmentInfo: {
+                Platform: 'Android',
+                Device: 'Pixel 7a (Simulator)',
+                App: 'Swag Labs Mobile App - Android',
+                node_version: process.version
+            },
+        }],
+    ],
     projects: [
         {
             name: 'android',
             use: {
                 platform: 'android',
+                bundleId: 'com.swaglabsmobileapp',
                 installApps: 'apps/android-saucelabs.apk',
                 deviceName: 'Pixel_7a'
             },
