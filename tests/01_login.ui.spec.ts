@@ -1,8 +1,17 @@
 import { test, expect } from '../fixtures/base';
+import * as allure from 'allure-js-commons';
 import users from '../data/users.json';
 
 test.describe('Validate the correct behavior of the login functionality on the app', { tag: '@ui' }, () => {
+    test.beforeEach(async () => {
+        await allure.owner('Jonathan Fernández');
+        await allure.tags('Authentication');
+    });
+
     test('Confirm that the username field is validated as required in the login form', async ({ authScreen }) => {
+        await allure.severity('minor');
+        await allure.description('Displays an error message when the username field is left empty');
+
         await test.step('Tap the "Login" button without entering any credentials', async () => {
             await authScreen.tapLoginButton();
         });
@@ -15,6 +24,9 @@ test.describe('Validate the correct behavior of the login functionality on the a
     });
 
     test('Confirm that the password field is validated as required in the login form', async ({ authScreen }) => {
+        await allure.severity('minor');
+        await allure.description('Displays an error message when the password field is left empty');
+
         const userData = users.validUser;
 
         await test.step('Enter a valid username in the login form', async () => {
@@ -33,6 +45,9 @@ test.describe('Validate the correct behavior of the login functionality on the a
     });
 
     test('Confirm that login is rejected when using invalid credentials', async ({ authScreen }) => {
+        await allure.severity('critical');
+        await allure.description('Prevents login when the provided credentials are incorrect');
+
         const userData = users.invalidUser;
 
         await test.step('Enter invalid username and/or password in the login form', async () => {
@@ -52,6 +67,9 @@ test.describe('Validate the correct behavior of the login functionality on the a
     });
 
     test('Confirm that login is rejected for a locked user account', async ({ authScreen }) => {
+        await allure.severity('critical');
+        await allure.description('Verifies that a locked user cannot log in');
+
         const userData = users.lockedUser;
 
         await test.step('Enter valid credentials for a locked user in the login form', async () => {
@@ -71,6 +89,9 @@ test.describe('Validate the correct behavior of the login functionality on the a
     });
 
     test('Confirm that a registered user can successfully login', async ({ authScreen, productListScreen }) => {
+        await allure.severity('blocker');
+        await allure.description('Allows a registered user to log in successfully');
+
         const userData = users.validUser;
 
         await test.step('Enter valid credentials for a registered user in the login form', async () => {
@@ -88,6 +109,9 @@ test.describe('Validate the correct behavior of the login functionality on the a
     });
 
     test('Confirm that the user is successfully logged out of the session', async ({ authScreen, productListScreen, settingsScreen }) => {
+        await allure.severity('critical');
+        await allure.description('Logs out the user and redirects them to the login page');
+
         await test.step('Log in using valid credentials', async () => {
             await authScreen.login();
         });
