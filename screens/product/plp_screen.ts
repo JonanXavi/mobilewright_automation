@@ -1,5 +1,13 @@
 import type { Locator, Screen } from 'mobilewright';
 
+type ProductCard = {
+    card: Locator;
+    title: Locator;
+    price: Locator;
+    addToCartButton: Locator;
+    dragHandle: Locator;
+};
+
 export class ProductListScreen {
     readonly screen: Screen;
     readonly menuButton: Locator;
@@ -19,7 +27,7 @@ export class ProductListScreen {
         this.productCards = screen.getByLabel('test-Item');
     }
 
-    productByName(name: string) {
+    productByName(name: string): ProductCard {
         const title = this.screen.getByLabel('test-Item title').and(this.screen.getByText(name, { exact: true }));
         const card = this.productCards.filter({ has: title });
 
@@ -28,6 +36,7 @@ export class ProductListScreen {
             title: card.getByLabel('test-Item title'),
             price: card.getByLabel('test-Price'),
             addToCartButton: card.getByRole('text', { name: 'ADD TO CART' }),
+            dragHandle: card.getByLabel('test-Drag Handle'),
         };
     }
 
@@ -49,8 +58,7 @@ export class ProductListScreen {
     }
 
     async dragProductToCart(name: string) {
-        const { card } = await this.scrollToProduct(name);
-        const dragHandle = card.getByLabel('test-Drag Handle');
+        const { dragHandle } = await this.scrollToProduct(name);
         await dragHandle.scrollIntoViewIfNeeded();
 
         const handle = await dragHandle.boundingBox();
