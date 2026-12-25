@@ -4,6 +4,7 @@
     "description": "Mobile automation project with mobilewright",
     "main": "index.ts",
     "scripts": {
+        "format": "prettier --write .",
         "pretest": "eslint .",
         "lint:fix": "eslint . --fix",
         "test:android": "npx mobilewright test --project=android",
