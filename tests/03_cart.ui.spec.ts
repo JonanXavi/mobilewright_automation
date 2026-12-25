@@ -28,7 +28,10 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         });
     });
 
-    test('Confirm that products can be added to the cart from the Product Detail Page (PDP)', async ({ productListScreen, productDetailScreen }) => {
+    test('Confirm that products can be added to the cart from the Product Detail Page (PDP)', async ({
+        productListScreen,
+        productDetailScreen,
+    }) => {
         await allure.severity('blocker');
         await allure.description('Ensures that a user can successfully add a product to the shopping cart from the Product Detail Page.');
 
