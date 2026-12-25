@@ -15,17 +15,17 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
         await allure.description('Verifies the names and prices of all products on the Product Listing Page.');
 
         for (const product of products) {
-            const { title, price } = await productListScreen.scrollToProduct(product.name);
+            const productCard = await productListScreen.scrollToProduct(product.name);
 
             await test.step(`Verify the listing name for ${product.name}`, async () => {
-                await expect(title).toBeVisible();
-                await expect(title).toHaveText(product.name);
+                await expect(productCard.title).toBeVisible();
+                await expect(productCard.title).toHaveText(product.name);
             });
 
             await test.step(`Verify the listing price for ${product.name}`, async () => {
-                await price.scrollIntoViewIfNeeded();
-                await expect(price).toBeVisible();
-                await expect(price).toHaveText(`$${product.price}`);
+                await productListScreen.scrollToProductPrice(productCard);
+                await expect(productCard.price).toBeVisible();
+                await expect(productCard.price).toHaveText(`$${product.price}`);
             });
         }
     });
@@ -55,7 +55,7 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
             });
 
             await test.step(`Verify the detail price for ${product.name}`, async () => {
-                await productPrice.scrollIntoViewIfNeeded();
+                await productDetailScreen.scrollToProductPrice();
                 await expect(productPrice).toBeVisible();
                 await expect(productPrice).toHaveText(`$${product.price}`);
             });

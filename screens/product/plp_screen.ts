@@ -46,6 +46,10 @@ export class ProductListScreen {
         return product;
     }
 
+    async scrollToProductPrice({ price }: ProductCard) {
+        await price.scrollIntoViewIfNeeded();
+    }
+
     async tapOnProduct(name: string) {
         const { title } = await this.scrollToProduct(name);
         await title.tap();

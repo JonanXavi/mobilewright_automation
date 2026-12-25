@@ -22,6 +22,10 @@ export class ProductDetailScreen {
         this.addToCartButton = details.getByRole('text', { name: 'ADD TO CART' });
     }
 
+    async scrollToProductPrice() {
+        await this.productPrice.scrollIntoViewIfNeeded();
+    }
+
     async addProductToCart() {
         const { x, y, width, height } = await this.productScrollView.boundingBox();
         await this.screen.swipe('up', {
