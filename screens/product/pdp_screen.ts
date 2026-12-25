@@ -5,7 +5,7 @@ export class ProductDetailScreen {
     readonly productScrollView: Locator;
     readonly backToProductsButton: Locator;
     readonly productName: Locator;
-    readonly productDetail: Locator;
+    readonly productDescription: Locator;
     readonly productPrice: Locator;
     readonly addToCartButton: Locator;
 
@@ -15,9 +15,9 @@ export class ProductDetailScreen {
         const details = screen.getByLabel('test-Inventory item page');
         const productText = details.getByLabel('test-Description').getByRole('text');
 
-        this.backToProductsButton = screen.getByText('BACK TO PRODUCTS', { exact: true });
+        this.backToProductsButton = screen.getByLabel('test-BACK TO PRODUCTS', { exact: true });
         this.productName = productText.nth(0);
-        this.productDetail = productText.nth(1);
+        this.productDescription = productText.nth(1);
         this.productPrice = details.getByLabel('test-Price');
         this.addToCartButton = details.getByRole('text', { name: 'ADD TO CART' });
     }

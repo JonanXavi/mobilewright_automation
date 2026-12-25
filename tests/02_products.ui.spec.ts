@@ -37,7 +37,7 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
         await allure.severity('critical');
         await allure.description('Verifies the product name, description, and price on each Product Detail Page.');
 
-        const { productName, productDetail, productPrice } = productDetailScreen;
+        const { productName, productDescription, productPrice } = productDetailScreen;
 
         for (const product of products) {
             await test.step(`Click on ${product.name} to open its Product Detail Page (PDP)`, async () => {
@@ -50,8 +50,8 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
             });
 
             await test.step(`Verify the description for ${product.name}`, async () => {
-                await expect(productDetail).toBeVisible();
-                await expect(productDetail).toHaveText(product.description);
+                await expect(productDescription).toBeVisible();
+                await expect(productDescription).toHaveText(product.description);
             });
 
             await test.step(`Verify the detail price for ${product.name}`, async () => {
