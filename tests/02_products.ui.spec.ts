@@ -30,7 +30,10 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
         }
     });
 
-    test('Confirm that product details are correctly displayed on the Product Detail Page (PDP)', async ({ productListScreen, productDetailScreen }) => {
+    test('Confirm that product details are correctly displayed on the Product Detail Page (PDP)', async ({
+        productListScreen,
+        productDetailScreen,
+    }) => {
         await allure.severity('critical');
         await allure.description('Verifies the product name, description, and price on each Product Detail Page.');
 

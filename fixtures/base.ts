@@ -1,10 +1,10 @@
-import { test as base } from '@mobilewright/test'
+import { test as base } from '@mobilewright/test';
 import { AuthScreen } from '../screens/auth/auth_screen';
-import { CartScreen } from '../screens/cart/cart_screen'
-import { ProductListScreen } from '../screens/product/plp_screen'
-import { ProductDetailScreen } from '../screens/product/pdp_screen'
-import { SettingsScreen } from '../screens/menu/settings_screen'
-import { CheckoutScreen } from '../screens/checkout/checkout_screen'
+import { CartScreen } from '../screens/cart/cart_screen';
+import { ProductListScreen } from '../screens/product/plp_screen';
+import { ProductDetailScreen } from '../screens/product/pdp_screen';
+import { SettingsScreen } from '../screens/menu/settings_screen';
+import { CheckoutScreen } from '../screens/checkout/checkout_screen';
 
 type BaseFixtures = {
     authScreen: AuthScreen;
@@ -16,10 +16,6 @@ type BaseFixtures = {
 };
 
 export const test = base.extend<BaseFixtures>({
-    screen: async ({ screen }, use) => {
-        await use(screen);
-    },
-
     authScreen: async ({ screen }, use) => {
         await use(new AuthScreen(screen));
     },
@@ -42,7 +38,7 @@ export const test = base.extend<BaseFixtures>({
 
     checkoutScreen: async ({ screen }, use) => {
         await use(new CheckoutScreen(screen));
-    }
+    },
 });
 
-export { expect } from '@mobilewright/test'
+export { expect } from '@mobilewright/test';

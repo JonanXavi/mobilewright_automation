@@ -1,4 +1,4 @@
-import { Locator, Screen } from '@mobilewright/core';
+import type { Locator, Screen } from 'mobilewright';
 
 export class CheckoutScreen {
     readonly firstNameInput: Locator;
@@ -14,8 +14,7 @@ export class CheckoutScreen {
         this.zipCodeInput = screen.getByRole('textfield', { name: 'test-Zip/Postal Code' });
         this.continueButton = screen.getByRole('text', { name: 'CONTINUE' });
         this.finishButton = screen.getByRole('text', { name: 'FINISH' });
-        this.confirmationMessage = screen.getByLabel('test-CHECKOUT: COMPLETE!')
-            .getByText('THANK YOU FOR YOU ORDER');
+        this.confirmationMessage = screen.getByLabel('test-CHECKOUT: COMPLETE!').getByText('THANK YOU FOR YOU ORDER');
     }
 
     async typeFirstName(firstName: string) {

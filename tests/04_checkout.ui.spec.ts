@@ -11,9 +11,15 @@ test.describe('Verify that the checkout functionality on the app works correctly
         await authScreen.login();
     });
 
-    test('Ensure that a user can complete a purchase successfully through the app', async ({ productListScreen, cartScreen, checkoutScreen }) => {
+    test('Ensure that a user can complete a purchase successfully through the app', async ({
+        productListScreen,
+        cartScreen,
+        checkoutScreen,
+    }) => {
         await allure.severity('blocker');
-        await allure.description('Opens the shopping cart, submits the checkout form, and completes the purchase from the checkout overview.');
+        await allure.description(
+            'Opens the shopping cart, submits the checkout form, and completes the purchase from the checkout overview.',
+        );
 
         await test.step('Add four products to the shopping cart', async () => {
             for (const product of products.slice(0, 4)) {
