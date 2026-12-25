@@ -67,7 +67,7 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
 
         await test.step('Verify that the cart contains the requested product names', async () => {
             const actualProducts = await cartScreen.readProducts();
-            const expectedProducts = products.map(({ name, price }) => ({ name, price: `$${price}` }));
+            const expectedProducts = products.map(({ name, price }) => ({ name, price }));
             const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
             expect(actualProducts.sort(byName)).toEqual(expectedProducts.sort(byName));
         });

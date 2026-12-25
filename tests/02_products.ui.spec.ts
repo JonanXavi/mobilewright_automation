@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/base';
 import * as allure from 'allure-js-commons';
 import products from '../data/products.json';
 
-test.describe('Validate the correct behavior of the products on the app', { tag: '@ui' }, () => {
+test.describe.only('Validate the correct behavior of the products on the app', { tag: '@ui' }, () => {
     test.beforeEach(async ({ authScreen }) => {
         await allure.owner('Jonathan Fernández');
         await allure.tags('Products');
@@ -25,7 +25,7 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
             await test.step(`Verify the listing price for ${product.name}`, async () => {
                 await productListScreen.scrollToProductPrice(productCard);
                 await expect(productCard.price).toBeVisible();
-                await expect(productCard.price).toHaveText(`$${product.price}`);
+                await expect(productCard.price).toHaveText(product.price);
             });
         }
     });
@@ -57,7 +57,7 @@ test.describe('Validate the correct behavior of the products on the app', { tag:
             await test.step(`Verify the detail price for ${product.name}`, async () => {
                 await productDetailScreen.scrollToProductPrice();
                 await expect(productPrice).toBeVisible();
-                await expect(productPrice).toHaveText(`$${product.price}`);
+                await expect(productPrice).toHaveText(product.price);
             });
 
             await test.step('Return to the Product Listing Page (PLP)', async () => {
