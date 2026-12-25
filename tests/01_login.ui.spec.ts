@@ -77,7 +77,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
             await authScreen.typePassword(userData.password);
         });
 
-        await test.step('lick the "Login" button', async () => {
+        await test.step('Click the "Login" button', async () => {
             await authScreen.tapLoginButton();
         });
 
@@ -125,8 +125,8 @@ test.describe('Validate the correct behavior of the login functionality on the a
             await settingsScreen.tapLogoutOption();
         });
 
-        await test.step('Verify that the user is redirected to the login page and the application logo is visible', async () => {
-            await expect(authScreen.authComponents).toBeVisible();
+        await test.step('Verify that the login form is visible after logout', async () => {
+            await expect(authScreen.loginForm).toBeVisible();
         });
     });
 });
