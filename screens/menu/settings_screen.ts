@@ -1,4 +1,4 @@
-import { type Locator, type Screen } from '@mobilewright/core';
+import type { Locator, Screen } from 'mobilewright';
 
 export class SettingsScreen {
     readonly screen: Screen;
