@@ -46,9 +46,7 @@ export class CartScreen {
             }
 
             const lastRead = products.at(-1);
-            const lastReadIndex = next.products.findIndex(({ name, price }) =>
-                name === lastRead?.name && price === lastRead.price,
-            );
+            const lastReadIndex = next.products.findIndex(({ name, price }) => name === lastRead?.name && price === lastRead.price);
             products.push(...next.products.slice(lastReadIndex + 1));
             current = next;
         }
@@ -62,7 +60,7 @@ export class CartScreen {
             const details = row.getByLabel('test-Description').getByRole('text');
             const price = row.getByLabel('test-Price').getByRole('text').first();
 
-            if (await details.count() === 2 && await price.isVisible()) {
+            if ((await details.count()) === 2 && (await price.isVisible())) {
                 products.push({ name: await details.first().getText(), price: await price.getText() });
             }
         }

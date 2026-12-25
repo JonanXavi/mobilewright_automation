@@ -20,8 +20,7 @@ export class ProductListScreen {
     }
 
     productByName(name: string) {
-        const title = this.screen.getByLabel('test-Item title')
-            .and(this.screen.getByText(name, { exact: true }));
+        const title = this.screen.getByLabel('test-Item title').and(this.screen.getByText(name, { exact: true }));
         const card = this.productCards.filter({ has: title });
 
         return {
@@ -60,11 +59,13 @@ export class ProductListScreen {
         const end = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
 
         await this.screen.gesture({
-            pointers: [[
-                { ...start, time: 0 },
-                { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2, time: 300 },
-                { ...end, time: 600 },
-            ]],
+            pointers: [
+                [
+                    { ...start, time: 0 },
+                    { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2, time: 300 },
+                    { ...end, time: 600 },
+                ],
+            ],
         });
     }
 
