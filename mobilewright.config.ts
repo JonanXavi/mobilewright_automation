@@ -10,19 +10,22 @@ export default defineConfig({
     use: {
         // @ts-ignore
         video: 'retain-on-failure',
-        screenshot: 'only-on-failure'
+        screenshot: 'only-on-failure',
     },
     reporter: [
         ['list'],
-        ['allure-playwright', {
-            resultsDir: 'allure-results',
-            environmentInfo: {
-                Platform: 'Android',
-                Device: 'Pixel 7a (Simulator)',
-                App: 'Swag Labs Mobile App - Android',
-                node_version: process.version
+        [
+            'allure-playwright',
+            {
+                resultsDir: 'allure-results',
+                environmentInfo: {
+                    Platform: 'Android',
+                    Device: 'Pixel 7a (Simulator)',
+                    App: 'Swag Labs Mobile App - Android',
+                    node_version: process.version,
+                },
             },
-        }],
+        ],
     ],
     projects: [
         {
@@ -31,7 +34,7 @@ export default defineConfig({
                 platform: 'android',
                 deviceId: process.env.ANDROID_DEVICE_ID ?? 'Pixel_7a',
                 bundleId: 'com.swaglabsmobileapp',
-                installApps: 'apps/android-saucelabs.apk'
+                installApps: 'apps/android-saucelabs.apk',
             },
         },
     ],
