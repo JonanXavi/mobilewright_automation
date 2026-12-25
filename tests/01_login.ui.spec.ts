@@ -19,7 +19,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         await test.step('Verify that the "Username is required" validation message is displayed', async () => {
             const errorMessage = authScreen.errorMessage;
             await expect(errorMessage).toBeVisible();
-            await expect(errorMessage).toContainText('Username is required');
+            await expect(errorMessage).toHaveText('Username is required');
         });
     });
 
