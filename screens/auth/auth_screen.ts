@@ -1,7 +1,6 @@
-import { type Locator, type Screen } from '@mobilewright/core';
+import type { Locator, Screen } from 'mobilewright';
 
 export class AuthScreen {
-    readonly screen: Screen;
     readonly authComponents: Locator;
     readonly usernameInput: Locator;
     readonly passwordInput: Locator;
@@ -10,7 +9,6 @@ export class AuthScreen {
     readonly standardUserCredentials: Locator;
 
     constructor(screen: Screen) {
-        this.screen = screen;
         this.authComponents = screen.getByRole('list', { name: 'test-Login' });
         this.usernameInput = screen.getByRole('textfield', { name: 'test-Username' });
         this.passwordInput = screen.getByRole('textfield', { name: 'test-Password' });
