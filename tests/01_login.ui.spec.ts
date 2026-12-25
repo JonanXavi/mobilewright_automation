@@ -51,8 +51,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.invalidUser;
 
         await test.step('Enter invalid username and/or password in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
         await test.step('Click the "Login" button', async () => {
@@ -73,8 +72,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.lockedUser;
 
         await test.step('Enter valid credentials for a locked user in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
         await test.step('Click the "Login" button', async () => {
@@ -95,8 +93,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.validUser;
 
         await test.step('Enter valid credentials for a registered user in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
         await test.step('Click the "Login" button', async () => {

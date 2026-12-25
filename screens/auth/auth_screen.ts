@@ -27,6 +27,11 @@ export class AuthScreen {
         await this.passwordInput.fill(password, { mask: true });
     }
 
+    async enterCredentials(username: string, password: string) {
+        await this.typeUsername(username);
+        await this.typePassword(password);
+    }
+
     async tapLoginButton() {
         await this.loginButton.tap();
     }
