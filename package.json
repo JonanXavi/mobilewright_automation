@@ -2,7 +2,6 @@
     "name": "mobilewright_mobile_automation",
     "version": "1.0.0",
     "description": "Mobile automation project with mobilewright",
-    "main": "index.ts",
     "scripts": {
         "format": "prettier --write .",
         "pretest": "eslint .",
