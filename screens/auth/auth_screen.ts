@@ -12,7 +12,7 @@ export class AuthScreen {
         this.authComponents = screen.getByRole('list', { name: 'test-Login' });
         this.usernameInput = screen.getByRole('textfield', { name: 'test-Username' });
         this.passwordInput = screen.getByRole('textfield', { name: 'test-Password' });
-        this.loginButton = screen.getByRole('text', { name: 'LOGIN' });
+        this.loginButton = screen.getByLabel('test-LOGIN', { exact: true });
         this.errorMessage = screen.getByLabel('test-Error message').getByRole('text');
         this.standardUserCredentials = screen.getByRole('text', { name: 'standard_user' });
     }
