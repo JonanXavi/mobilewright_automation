@@ -16,10 +16,6 @@ type BaseFixtures = {
 };
 
 export const test = base.extend<BaseFixtures>({
-    screen: async ({ screen }, use) => {
-        await use(screen);
-    },
-
     authScreen: async ({ screen }, use) => {
         await use(new AuthScreen(screen));
     },
