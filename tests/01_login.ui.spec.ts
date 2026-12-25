@@ -62,7 +62,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         await test.step('Verify that access is denied and an appropriate error message is displayed', async () => {
             const errorMessage = authScreen.errorMessage;
             await expect(errorMessage).toBeVisible();
-            await expect(errorMessage).toHaveText('Username and password do not match any user in this service.')
+            await expect(errorMessage).toHaveText('Username and password do not match any user in this service.');
         });
     });
 
