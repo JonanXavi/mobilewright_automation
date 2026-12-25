@@ -12,6 +12,9 @@
   },
   "include": [
     "mobilewright.config.ts",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "screens/**/*.ts",
+    "fixtures/**/*.ts",
+    "utils/**/*.ts"
   ]
 }

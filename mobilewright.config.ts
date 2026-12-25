@@ -8,6 +8,7 @@ export default defineConfig({
     retries: process.env.CI ? 1 : 2,
     workers: 1,
     use: {
+        // @ts-ignore
         video: 'retain-on-failure',
         screenshot: 'only-on-failure'
     },
