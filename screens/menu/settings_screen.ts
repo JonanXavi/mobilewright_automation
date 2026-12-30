@@ -4,7 +4,7 @@ export class SettingsScreen {
     readonly logoutOption: Locator;
 
     constructor(screen: Screen) {
-        this.logoutOption = screen.getByRole('text', { name: 'LOGOUT' });
+        this.logoutOption = screen.getByLabel('test-LOGOUT', { exact: true });
     }
 
     async tapLogoutOption() {

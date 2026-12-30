@@ -19,7 +19,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         await test.step('Verify that the "Username is required" validation message is displayed', async () => {
             const errorMessage = authScreen.errorMessage;
             await expect(errorMessage).toBeVisible();
-            await expect(errorMessage).toContainText('Username is required');
+            await expect(errorMessage).toHaveText('Username is required');
         });
     });
 
@@ -51,8 +51,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.invalidUser;
 
         await test.step('Enter invalid username and/or password in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
         await test.step('Click the "Login" button', async () => {
@@ -73,11 +72,10 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.lockedUser;
 
         await test.step('Enter valid credentials for a locked user in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
-        await test.step('lick the "Login" button', async () => {
+        await test.step('Click the "Login" button', async () => {
             await authScreen.tapLoginButton();
         });
 
@@ -95,8 +93,7 @@ test.describe('Validate the correct behavior of the login functionality on the a
         const userData = users.validUser;
 
         await test.step('Enter valid credentials for a registered user in the login form', async () => {
-            await authScreen.typeUsername(userData.username);
-            await authScreen.typePassword(userData.password);
+            await authScreen.enterCredentials(userData.username, userData.password);
         });
 
         await test.step('Click the "Login" button', async () => {
@@ -125,8 +122,8 @@ test.describe('Validate the correct behavior of the login functionality on the a
             await settingsScreen.tapLogoutOption();
         });
 
-        await test.step('Verify that the user is redirected to the login page and the application logo is visible', async () => {
-            await expect(authScreen.authComponents).toBeVisible();
+        await test.step('Verify that the login form is visible after logout', async () => {
+            await expect(authScreen.loginForm).toBeVisible();
         });
     });
 });

@@ -34,5 +34,7 @@ coverage/
 
 # Codex
 .codex
+AGENTS.md
+analisis.md
 backlog.md
 plan.md
