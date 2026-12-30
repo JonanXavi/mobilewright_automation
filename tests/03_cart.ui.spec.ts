@@ -4,7 +4,7 @@ import products from '../data/products.json';
 
 const productNames = products.map(({ name }) => name);
 
-test.describe.only('Validate the correct behavior of the cart functionality on the app', { tag: '@ui' }, () => {
+test.describe('Validate the correct behavior of the cart functionality on the app', { tag: '@ui' }, () => {
     test.beforeEach(async ({ authScreen }) => {
         await allure.owner('Jonathan Fernández');
         await allure.tags('Cart');
@@ -14,15 +14,17 @@ test.describe.only('Validate the correct behavior of the cart functionality on t
 
     test('Confirm that products can be added to the cart from the Product Listing Page (PLP)', async ({ productListScreen }) => {
         await allure.severity('blocker');
-        await allure.description('Verifies that a user can add a product to the shopping cart directly from the Product Listing Page.');
+        await allure.description(
+            'Verifies that adding all six products directly from the Product Listing Page leaves the cart count visible at 6.',
+        );
 
         const { cartCount } = productListScreen;
 
-        await test.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
+        await test.step('Add all six products to the cart directly from the Product Listing Page (PLP)', async () => {
             await productListScreen.addProductsToCart(productNames);
         });
 
-        await test.step('Verify that the cart icon reflects the correct number of items added', async () => {
+        await test.step('Verify that the cart count is visible and shows 6', async () => {
             await expect(cartCount).toBeVisible();
             await expect(cartCount).toHaveText(String(products.length));
         });
@@ -33,11 +35,13 @@ test.describe.only('Validate the correct behavior of the cart functionality on t
         productDetailScreen,
     }) => {
         await allure.severity('blocker');
-        await allure.description('Ensures that a user can successfully add a product to the shopping cart from the Product Detail Page.');
+        await allure.description(
+            'Verifies that adding all six products from their detail pages and returning to the listing after each addition leaves the cart count visible at 6.',
+        );
 
         const { cartCount } = productListScreen;
 
-        await test.step('For each desired product, navigate to its Product Detail Page (PDP), add it to the cart, and return to the Product Listing Page (PLP)', async () => {
+        await test.step('Open the detail of each of the six products, add it to the cart, and return to the listing', async () => {
             for (const product of products) {
                 await productListScreen.tapOnProduct(product.name);
                 await productDetailScreen.addProductToCart();
@@ -45,7 +49,7 @@ test.describe.only('Validate the correct behavior of the cart functionality on t
             }
         });
 
-        await test.step('Verify that the cart icon reflects the correct number of items added', async () => {
+        await test.step('Verify that the cart count is visible and shows 6', async () => {
             await expect(cartCount).toBeVisible();
             await expect(cartCount).toHaveText(String(products.length));
         });
