@@ -35,7 +35,7 @@ export class ProductListScreen {
             card,
             title: card.getByLabel('test-Item title'),
             price: card.getByLabel('test-Price'),
-            addToCartButton: card.getByRole('text', { name: 'ADD TO CART' }),
+            addToCartButton: card.getByLabel('test-ADD TO CART', { exact: true }),
             dragHandle: card.getByLabel('test-Drag Handle'),
         };
     }

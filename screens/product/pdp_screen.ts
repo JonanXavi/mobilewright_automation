@@ -19,7 +19,7 @@ export class ProductDetailScreen {
         this.productName = productText.nth(0);
         this.productDescription = productText.nth(1);
         this.productPrice = details.getByLabel('test-Price');
-        this.addToCartButton = details.getByRole('text', { name: 'ADD TO CART' });
+        this.addToCartButton = this.productScrollView.getByLabel('test-ADD TO CART', { exact: true });
     }
 
     async scrollToProductPrice() {

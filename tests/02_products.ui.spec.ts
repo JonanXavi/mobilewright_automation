@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/base';
 import * as allure from 'allure-js-commons';
 import products from '../data/products.json';
 
-test.describe.only('Validate the correct behavior of the products on the app', { tag: '@ui' }, () => {
+test.describe('Validate the correct behavior of the products on the app', { tag: '@ui' }, () => {
     test.beforeEach(async ({ authScreen }) => {
         await allure.owner('Jonathan Fernández');
         await allure.tags('Products');
