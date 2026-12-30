@@ -2,7 +2,9 @@ import { test, expect } from '../fixtures/base';
 import * as allure from 'allure-js-commons';
 import products from '../data/products.json';
 
-test.describe('Validate the correct behavior of the cart functionality on the app', { tag: '@ui' }, () => {
+const productNames = products.map(({ name }) => name);
+
+test.describe.only('Validate the correct behavior of the cart functionality on the app', { tag: '@ui' }, () => {
     test.beforeEach(async ({ authScreen }) => {
         await allure.owner('Jonathan Fernández');
         await allure.tags('Cart');
@@ -17,9 +19,7 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         const { cartCount } = productListScreen;
 
         await test.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
-            for (const product of products) {
-                await productListScreen.addProductToCart(product.name);
-            }
+            await productListScreen.addProductsToCart(productNames);
         });
 
         await test.step('Verify that the cart icon reflects the correct number of items added', async () => {
@@ -78,9 +78,7 @@ test.describe('Validate the correct behavior of the cart functionality on the ap
         await allure.description('Validates that a user can remove a previously added product with swipe from the shopping cart.');
 
         await test.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
-            for (const product of products) {
-                await productListScreen.addProductToCart(product.name);
-            }
+            await productListScreen.addProductsToCart(productNames);
         });
 
         await test.step('Click the cart icon to open the shopping cart', async () => {

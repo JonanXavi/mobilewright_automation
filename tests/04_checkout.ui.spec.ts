@@ -22,9 +22,8 @@ test.describe('Verify that the checkout functionality on the app works correctly
         );
 
         await test.step('Add four products to the shopping cart', async () => {
-            for (const product of products.slice(0, 4)) {
-                await productListScreen.addProductToCart(product.name);
-            }
+            const productNames = products.slice(0, 4).map(({ name }) => name);
+            await productListScreen.addProductsToCart(productNames);
         });
 
         await test.step('Click the cart icon to open the shopping cart', async () => {

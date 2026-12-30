@@ -61,6 +61,12 @@ export class ProductListScreen {
         await addToCartButton.tap();
     }
 
+    async addProductsToCart(names: readonly string[]) {
+        for (const name of names) {
+            await this.addProductToCart(name);
+        }
+    }
+
     async dragProductToCart(name: string) {
         const { dragHandle } = await this.scrollToProduct(name);
         await dragHandle.scrollIntoViewIfNeeded();
